@@ -43,8 +43,8 @@ function Home(props) {
       <Header />
       <main className="">
         <Navbar page="home" isClient={isClient} />
-        <div className="pt-20 sm:pt-24 md:pt-24 px-4 lg:px-16 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-28">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
             
             {/* Hero Large Logo in `#logo-block` */}
             <div

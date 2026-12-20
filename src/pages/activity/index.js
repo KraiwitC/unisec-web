@@ -11,10 +11,10 @@ const Activity = (props) => {
   return (
     <div className="relative min-h-screen bg-gradient">
       <Header />
-      <main className="pt-20">
+      <main className="pt-24 md:pt-28">
         <Navbar />
-        <div className="gap-8 xl:px-4">
-          <div className="relative my-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
+          <div className="relative">
             <h1 className="font-impact text-6xl lg:text-8xl text-center text-gray-300">
               Activity
             </h1>
@@ -23,27 +23,10 @@ const Activity = (props) => {
             </h1>
           </div>
 
-          <section
-            aria-labelledby="ssa-game-heading"
-            className="mx-4 my-8 flex flex-col gap-5 rounded-2xl border border-cyan-300/40 bg-slate-900/80 p-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mx-8"
-          >
-            <div>
-              <p className="mb-2 text-sm font-semibold tracking-widest text-cyan-300">INTERACTIVE ACTIVITY</p>
-              <h2 id="ssa-game-heading" className="text-2xl font-bold sm:text-3xl">SSA Satellite Party Game</h2>
-              <p className="mt-2 max-w-2xl text-gray-300">เกมดาวเทียมและสถานีภาคพื้นดินสำหรับ 14 ทีม ดูแผนที่และติดตามเกมร่วมกันแบบเรียลไทม์</p>
-            </div>
-            <Link
-              href="/ssa"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-cyan-300 px-6 py-3 font-bold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-            >
-              เข้าเกม SSA →
-            </Link>
-          </section>
-
-          <div className="flex flex-col lg:grid mt-8">
+          <div>
             <a className="anchor" id="online-meeting"></a>
             <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
             >
               Online Meeting
             </h1>
@@ -52,26 +35,51 @@ const Activity = (props) => {
 
             <a className="anchor" id="our-activity"></a>
             <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
             >
               Our Activity
             </h1>
-            <CardList cards={props.activities} type="activity" />
+            <CardList cards={props.activities} type="activity" showMore />
 
-            <a className="anchor" id="upcomming-activity"></a>
-            <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+            <section
+              aria-labelledby="ssa-game-heading"
+              className="mt-12 md:mt-16 flex flex-col gap-5 rounded-2xl border border-cyan-300/40 bg-slate-900/80 p-6 md:p-8 text-white sm:flex-row sm:items-center sm:justify-between"
             >
-              Upcomming Activity
-            </h1>
-            <CardList cards={props.upcommings} type="activity" />
-            <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
-            >
-              Research Projects
-            </h1>
+              <div>
+                <p className="mb-2 text-sm font-semibold tracking-widest text-cyan-300">INTERACTIVE ACTIVITY</p>
+                <h2 id="ssa-game-heading" className="text-2xl font-bold sm:text-3xl">SSA Satellite Party Game</h2>
+                <p className="mt-2 max-w-2xl text-gray-300">เกมดาวเทียมและสถานีภาคพื้นดินสำหรับ 14 ทีม ดูแผนที่และติดตามเกมร่วมกันแบบเรียลไทม์</p>
+              </div>
+              <Link
+                href="/ssa"
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-cyan-300 px-6 py-3 font-bold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+              >
+                เข้าเกม SSA →
+              </Link>
+            </section>
+
+            {props.upcommings.length > 0 && (
+              <>
+                <a className="anchor" id="upcomming-activity"></a>
+                <h1
+                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
+                >
+                  Upcomming Activity
+                </h1>
+                <CardList cards={props.upcommings} type="activity" />
+              </>
+            )}
+            {props.none.length > 0 && (
+              <>
+                <h1
+                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
+                >
+                  Research Projects
+                </h1>
+                <CardList cards={props.none} type="activity" />
+              </>
+            )}
           </div>
-          <CardList cards={props.none} type="activity" />
         </div>
       </main>
       <footer className="absolute top-full w-full">

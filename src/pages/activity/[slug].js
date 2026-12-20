@@ -1,7 +1,6 @@
 import Header from "../../../components/Header";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
-import Parallex from "../../../components/Parallex";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
 import { imageUrlFor, fileUrlFor } from "../../sanity/sanityClient";
@@ -58,7 +57,7 @@ const textComponents = {
     h4: ({ children }) => (
       <h4 className="text-3xl font-bold mb-2">{children}</h4>
     ),
-    normal: ({ children }) => <p className="text-3xl mt-0">{children}</p>,
+    normal: ({ children }) => <p className="text-3xl">{children}</p>,
   },
   marks: {
     link: ({ children, value }) => (
@@ -105,12 +104,12 @@ const Blog = (props) => {
               width={960}
               height={540}
               alt="cover"
-              className="max-h-140"
+              className="max-h-140 max-w-full"
               style={{ objectFit: "contain", width: "auto" }}
             />
           </div>
-          <div className="container mx-auto p-8 border-b-2 border-white">
-            <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond my-4">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 border-b-2 border-white">
+            <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond mb-6">
               {props.title}
             </h1>
             <article>
@@ -118,7 +117,7 @@ const Blog = (props) => {
             </article>
           </div>
           {props.youtube && props.youtube !== "none" && (
-            <div className="container mx-auto p-4 sm:p-6 flex flex-col items-center border-b-2 border-white">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col items-center border-b-2 border-white">
               <div className="w-full max-w-[960px] aspect-video rounded-xl overflow-hidden shadow-2xl bg-black/40">
                 <iframe
                   className="w-full h-full border-0"
@@ -135,13 +134,13 @@ const Blog = (props) => {
             </div>
           )}
           {props.capture && (
-            <div className="flex justify-center p-6">
+            <div className="flex justify-center px-4 py-8 md:py-12">
               <Image
                 src={imageUrlFor(props.capture).url()}
                 width={960}
                 height={540}
                 alt="capture"
-                className="max-h-140"
+                className="max-h-140 max-w-full"
                 style={{ objectFit: "contain", width: "auto" }}
               />
             </div>
@@ -165,44 +164,52 @@ const Blog = (props) => {
 
         <main className="pb-20 pt-[88px] md:pt-[96px]">
           <Navbar />
-          <Parallex
-            image={
-              props.cover
-                ? imageUrlFor(props.cover).url()
-                : "/assets/space.webp"
-            }
-            darken={true}
-          >
-            <div className="w-full mx-auto">
-              <div className="font-helvethaica-med-cond text-2xl lg:text-3xl text-center text-shadow">
-                {"UNISEC Thailand"}
-              </div>
-              <h1 className="font-helvethaica-blk-cond text-4xl lg:text-6xl text-center text-shadow">
-                {props.title}
-              </h1>
-              <div className="text-gray-100 text-center mt-16 text-shadow">
-                {props.date_to == undefined
-                  ? new Date(props.date).toLocaleDateString("en-EN", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })
-                  : new Date(props.date).toLocaleDateString("en-EN", {
-                      month: "long",
-                      day: "numeric",
-                    }) +
-                    " - " +
-                    new Date(props.date_to).toLocaleDateString("en-EN", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+          <div className="relative overflow-hidden" style={{ height: "80svh" }}>
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(${
+                  props.cover
+                    ? imageUrlFor(props.cover).width(1600).auto("format").url()
+                    : "/assets/space.webp"
+                })`,
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+              }}
+            ></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
+              <div className="w-full mx-auto">
+                <div className="font-helvethaica-med-cond text-2xl lg:text-3xl text-center text-shadow">
+                  {"UNISEC Thailand"}
+                </div>
+                <h1 className="font-helvethaica-blk-cond text-4xl lg:text-6xl text-center text-shadow">
+                  {props.title}
+                </h1>
+                <div className="text-gray-100 text-center mt-16 text-shadow">
+                  {props.date_to == undefined
+                    ? new Date(props.date).toLocaleDateString("en-EN", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })
+                    : new Date(props.date).toLocaleDateString("en-EN", {
+                        month: "long",
+                        day: "numeric",
+                      }) +
+                      " - " +
+                      new Date(props.date_to).toLocaleDateString("en-EN", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                </div>
               </div>
             </div>
-          </Parallex>
-          <div className="">
-            <div className="container mx-auto p-8 border-white">
-              <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond my-4">
+          </div>
+          <div>
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 border-white">
+              <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond mb-6">
                 {props.title}
               </h1>
               <article>

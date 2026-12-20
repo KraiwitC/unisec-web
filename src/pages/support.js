@@ -11,11 +11,11 @@ const Support = (props) => {
     <div className="relative min-h-screen bg-gradient">
       <Header />
 
-      <main className="relative z-10 pt-22">
+      <main className="relative z-10 pt-24 md:pt-28">
         <Navbar />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
-          <div className="relative my-6 md:my-12 text-center lg:text-left">
+          <div className="relative mb-8 md:mb-12 text-center lg:text-left">
             <h1 className="font-impact text-6xl md:text-8xl xl:text-9xl text-gray-700/60 select-none">
               Support Us
             </h1>
@@ -24,9 +24,9 @@ const Support = (props) => {
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mt-8 md:mt-12 items-start">
-            <div className="flex flex-col space-y-6">
-              <h2 className="text-3xl md:text-4xl font-bold font-helvethaica-blk-cond text-white tracking-wide mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            <div className="flex flex-col gap-6">
+              <h2 className="text-3xl md:text-4xl font-bold font-helvethaica-blk-cond text-white tracking-wide">
                 ร่วมเป็นส่วนหนึ่งในการผลักดันเยาวชนไทยสู่อวกาศ
               </h2>
               <p className="font-helvethaica-med-cond text-xl md:text-2xl text-gray-300 leading-normal">
@@ -37,7 +37,7 @@ const Support = (props) => {
                 เงินบริจาคทุกบาทจะถูกนำไปใช้พัฒนากิจกรรม อุปกรณ์ และโอกาสให้กับนักศึกษาโดยตรง
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-bold font-helvethaica-blk-cond text-white tracking-wide mt-6 mb-2">
+              <h2 className="text-3xl md:text-4xl font-bold font-helvethaica-blk-cond text-white tracking-wide">
                 เงินสนับสนุนของคุณจะนำไปใช้ใน
               </h2>
               <ul className="list-disc list-inside space-y-2 text-gray-300 font-helvethaica-med-cond text-xl md:text-2xl pl-2">
@@ -84,7 +84,7 @@ const Support = (props) => {
                       </div>
                     </div>
 
-                    <div className="pt-4 flex flex-col items-center">
+                    <div className="flex flex-col items-center">
                       <p className="text-lg md:text-xl text-gray-400 mb-4 text-center">
                         หากต้องการขอรับใบเสร็จรับเงิน โปรดคลิกที่ปุ่มด้านล่างเพื่อกรอกข้อมูลผ่าน Google Form
                       </p>

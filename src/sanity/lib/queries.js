@@ -1,7 +1,7 @@
 import { groq } from "next-sanity";
 
 export const partnersQuery = groq`
-  *[_type == "partner"] {
+  *[_type == "partner"] | order(displayOrder asc, _createdAt asc) {
     _id,
     name,
     image,
@@ -10,7 +10,7 @@ export const partnersQuery = groq`
 `;
 
 export const sponsorsQuery = groq`
-  *[_type == "sponsor"] {
+  *[_type == "sponsor"] | order(displayOrder asc, _createdAt asc) {
     _id,
     name,
     image,
