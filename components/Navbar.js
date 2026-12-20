@@ -126,9 +126,9 @@ const Navbar = ({ page, isClient }) => {
 
       {/* Mobile Menu Dropdown Panel */}
       {isOpen && (
-        <div className="max-w-7xl mx-auto px-1 sm:px-6 mt-2 flex justify-end">
+        <div className="max-w-7xl mx-auto sm:px-6 mt-2 flex justify-end">
           <div
-            className="w-56 p-2.5 rounded-2xl shadow-2xl flex flex-col space-y-1 border border-white/20"
+            className="w-56 p-2 rounded-2xl shadow-2xl flex flex-col space-y-1 border border-white/20"
             style={{
               backgroundColor: "rgba(15, 23, 42, 0.85)",
               backdropFilter: "blur(24px) saturate(180%)",

@@ -11,10 +11,10 @@ const Activity = (props) => {
   return (
     <div className="relative min-h-screen bg-gradient">
       <Header />
-      <main className="pt-20">
+      <main className="pt-24 md:pt-28">
         <Navbar />
-        <div className="gap-8 xl:px-4">
-          <div className="relative my-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
+          <div className="relative">
             <h1 className="font-impact text-6xl lg:text-8xl text-center text-gray-300">
               Activity
             </h1>
@@ -23,10 +23,10 @@ const Activity = (props) => {
             </h1>
           </div>
 
-          <div className="flex flex-col lg:grid mt-8">
+          <div>
             <a className="anchor" id="online-meeting"></a>
             <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
             >
               Online Meeting
             </h1>
@@ -35,7 +35,7 @@ const Activity = (props) => {
 
             <a className="anchor" id="our-activity"></a>
             <h1
-              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+              className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
             >
               Our Activity
             </h1>
@@ -43,7 +43,7 @@ const Activity = (props) => {
 
             <section
               aria-labelledby="ssa-game-heading"
-              className="mx-4 my-8 flex flex-col gap-5 rounded-2xl border border-cyan-300/40 bg-slate-900/80 p-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mx-8"
+              className="mt-12 md:mt-16 flex flex-col gap-5 rounded-2xl border border-cyan-300/40 bg-slate-900/80 p-6 md:p-8 text-white sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
                 <p className="mb-2 text-sm font-semibold tracking-widest text-cyan-300">INTERACTIVE ACTIVITY</p>
@@ -62,7 +62,7 @@ const Activity = (props) => {
               <>
                 <a className="anchor" id="upcomming-activity"></a>
                 <h1
-                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
                 >
                   Upcomming Activity
                 </h1>
@@ -72,7 +72,7 @@ const Activity = (props) => {
             {props.none.length > 0 && (
               <>
                 <h1
-                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white`}
+                  className={`font-impact text-4xl text-white flex flex-col justify-end items-center cursor-pointer hover:text-white mt-12 md:mt-16 mb-6 md:mb-8`}
                 >
                   Research Projects
                 </h1>

@@ -58,7 +58,7 @@ const textComponents = {
     h4: ({ children }) => (
       <h4 className="text-3xl font-bold mb-2">{children}</h4>
     ),
-    normal: ({ children }) => <p className="text-3xl mt-0">{children}</p>,
+    normal: ({ children }) => <p className="text-3xl">{children}</p>,
   },
   marks: {
     link: ({ children, value }) => (
@@ -93,7 +93,7 @@ const Blog = (props) => {
           author={props.author}
           cover={props.cover}
         />
-        <main className="pb-20 pt-[88px] md:pt-[96px]">
+        <main className="pb-20 pt-24 md:pt-28">
           <Navbar />
           <div className="flex justify-center">
             <Image
@@ -105,12 +105,12 @@ const Blog = (props) => {
               width={960}
               height={540}
               alt="cover"
-              className="max-h-140"
+              className="max-h-140 max-w-full"
               style={{ objectFit: "contain", width: "auto" }}
             />
           </div>
-          <div className="container mx-auto p-8 border-b-2 border-white">
-            <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond my-4">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 border-b-2 border-white">
+            <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond mb-6">
               {props.title}
             </h1>
             <article>
@@ -118,7 +118,7 @@ const Blog = (props) => {
             </article>
           </div>
           {props.youtube && props.youtube !== "none" && (
-            <div className="container mx-auto p-4 sm:p-6 flex flex-col items-center border-b-2 border-white">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col items-center border-b-2 border-white">
               <div className="w-full max-w-[960px] aspect-video rounded-xl overflow-hidden shadow-2xl bg-black/40">
                 <iframe
                   className="w-full h-full border-0"
@@ -135,13 +135,13 @@ const Blog = (props) => {
             </div>
           )}
           {props.capture && (
-            <div className="flex justify-center p-6">
+            <div className="flex justify-center px-4 py-8 md:py-12">
               <Image
                 src={imageUrlFor(props.capture).url()}
                 width={960}
                 height={540}
                 alt="capture"
-                className="max-h-140"
+                className="max-h-140 max-w-full"
                 style={{ objectFit: "contain", width: "auto" }}
               />
             </div>
@@ -163,7 +163,7 @@ const Blog = (props) => {
           cover={props.cover}
         />
 
-        <main className="pb-20 pt-[88px] md:pt-[96px]">
+        <main className="pb-20 pt-24 md:pt-28">
           <Navbar />
           <Parallex
             image={
@@ -200,9 +200,9 @@ const Blog = (props) => {
               </div>
             </div>
           </Parallex>
-          <div className="">
-            <div className="container mx-auto p-8 border-white">
-              <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond my-4">
+          <div>
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 border-white">
+              <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond mb-6">
                 {props.title}
               </h1>
               <article>

@@ -4,10 +4,10 @@ const Footer = () => {
   return (
     <div className="border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
-        <div className="glass-panel px-4 sm:px-6">
-          <div className="container grid grid-cols-2 md:grid-cols-2 lg:grid-cols-7 gap-4 py-8 px-6">
-            <div className="flex flex-col justify-center items-center lg:col-span-2 mt-2">
-              <div className="justify-center items-center my-auto pr-4">
+        <div className="glass-panel p-6 sm:p-8">
+          <div className="grid grid-cols-2 lg:grid-cols-7 gap-x-6 gap-y-8">
+            <div className="flex flex-col justify-center items-center lg:col-span-2">
+              <div className="justify-center items-center my-auto">
               <Image
                 src="/assets/logo-w.webp"
                 width={200}
@@ -157,7 +157,7 @@ const Footer = () => {
         </div>
         </div>
       </div>
-      <div className="text-center mb-2  text-xs sm:text-sm text-white/70 ">
+      <div className="text-center pb-6 text-xs sm:text-sm text-white/70">
         Copyright © {new Date().getFullYear()} UNISEC Thailand. All rights reserved
       </div>
     </div>

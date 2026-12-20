@@ -15,7 +15,7 @@ const About = (props) => {
     <div className="relative min-h-screen bg-gradient">
       <Header />
 
-      <main className="pt-18">
+      <main className="pt-24 md:pt-28">
         <Navbar />
         <Unisec />
         <Divider />

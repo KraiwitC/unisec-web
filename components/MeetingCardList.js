@@ -49,8 +49,8 @@ const MeetingCardList = (props) => {
   }
 
   return (
-    <div className="lg:mt-2 lg:my-8">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6 p-4 md:p-8">
+    <div>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
         {cardsToShow.map((card, i) => (
           <Link href={`/activity/` + card.slug.current} key={i}>
             <div data-aos="fade-up">
@@ -65,7 +65,7 @@ const MeetingCardList = (props) => {
         ))}
       </div>
       {hasMore && (
-        <div className="mb-8 mt-4 text-center hover:underline cursor-pointer">
+        <div className="mt-8 md:mt-12 text-center hover:underline cursor-pointer">
           <p onClick={handleShowMore}>Show More</p>
         </div>
       )}

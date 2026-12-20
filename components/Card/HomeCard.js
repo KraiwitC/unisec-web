@@ -18,7 +18,7 @@ const HomeCard = (props) => {
             paddingTop: "56.25%",
           }}
         ></div>
-        <div className="px-8 py-6 pb-16">
+        <div className="p-6 md:p-8 pb-16">
           <h3 className="font-impact text-3xl text-white">
             {props.title || "Untitled"}
           </h3>
@@ -30,7 +30,7 @@ const HomeCard = (props) => {
               : ""}
           </div>
         </div>
-        <div className="absolute bottom-0 w-full px-8 py-4 flex flex-row justify-end items-center">
+        <div className="absolute bottom-0 w-full px-6 md:px-8 py-4 flex flex-row justify-end items-center">
           <div className="right-4 bottom-4">
             <svg
               xmlns="http://www.w3.org/2000/svg"

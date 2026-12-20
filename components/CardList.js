@@ -27,7 +27,7 @@ const CardList = (props) => {
   if (cards.length != 0) {
     return (
       <>
-        <div className="lg:my-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 md:gap-8 lg:gap-12 p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
           {cardsToShow.map((card, i) => (
             <Link href={`/${props.type}/` + card.slug.current} key={i}>
               <div data-aos="fade-up">
@@ -42,7 +42,7 @@ const CardList = (props) => {
           ))}
         </div>
         {props.showMore && cards.length > visibleCardsCount && (
-          <div className="mb-8 mt-4 text-center">
+          <div className="mt-8 md:mt-12 text-center">
             <button type="button" className="cursor-pointer hover:underline" onClick={() => setVisibleCardsCount((count) => count + getResponsiveInitialCount())}>
               Show More
             </button>
