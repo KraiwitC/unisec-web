@@ -1,7 +1,6 @@
 import Header from "../../../components/Header";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
-import Parallex from "../../../components/Parallex";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
 import { imageUrlFor, fileUrlFor } from "../../sanity/sanityClient";
@@ -93,7 +92,7 @@ const Blog = (props) => {
           author={props.author}
           cover={props.cover}
         />
-        <main className="pb-20 pt-24 md:pt-28">
+        <main className="pb-20 pt-[88px] md:pt-[96px]">
           <Navbar />
           <div className="flex justify-center">
             <Image
@@ -163,43 +162,51 @@ const Blog = (props) => {
           cover={props.cover}
         />
 
-        <main className="pb-20 pt-24 md:pt-28">
+        <main className="pb-20 pt-[88px] md:pt-[96px]">
           <Navbar />
-          <Parallex
-            image={
-              props.cover
-                ? imageUrlFor(props.cover).url()
-                : "/assets/space.webp"
-            }
-            darken={true}
-          >
-            <div className="w-full mx-auto">
-              <div className="font-helvethaica-med-cond text-2xl lg:text-3xl text-center text-shadow">
-                {"UNISEC Thailand"}
-              </div>
-              <h1 className="font-helvethaica-blk-cond text-4xl lg:text-6xl text-center text-shadow">
-                {props.title}
-              </h1>
-              <div className="text-gray-100 text-center mt-16 text-shadow">
-                {props.date_to == undefined
-                  ? new Date(props.date).toLocaleDateString("en-EN", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })
-                  : new Date(props.date).toLocaleDateString("en-EN", {
-                      month: "long",
-                      day: "numeric",
-                    }) +
-                    " - " +
-                    new Date(props.date_to).toLocaleDateString("en-EN", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+          <div className="relative overflow-hidden" style={{ height: "80svh" }}>
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(${
+                  props.cover
+                    ? imageUrlFor(props.cover).width(1600).auto("format").url()
+                    : "/assets/space.webp"
+                })`,
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+              }}
+            ></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
+              <div className="w-full mx-auto">
+                <div className="font-helvethaica-med-cond text-2xl lg:text-3xl text-center text-shadow">
+                  {"UNISEC Thailand"}
+                </div>
+                <h1 className="font-helvethaica-blk-cond text-4xl lg:text-6xl text-center text-shadow">
+                  {props.title}
+                </h1>
+                <div className="text-gray-100 text-center mt-16 text-shadow">
+                  {props.date_to == undefined
+                    ? new Date(props.date).toLocaleDateString("en-EN", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })
+                    : new Date(props.date).toLocaleDateString("en-EN", {
+                        month: "long",
+                        day: "numeric",
+                      }) +
+                      " - " +
+                      new Date(props.date_to).toLocaleDateString("en-EN", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                </div>
               </div>
             </div>
-          </Parallex>
+          </div>
           <div>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 border-white">
               <h1 className="break-words font-bold text-5xl font-helvethaica-med-cond mb-6">
