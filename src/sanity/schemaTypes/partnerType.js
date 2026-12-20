@@ -21,6 +21,12 @@ export const partnerType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "displayOrder",
+      title: "Display order",
+      type: "number",
+      validation: (rule) => rule.integer().min(0),
+    }),
+    defineField({
       name: "website",
       title: "Website URL",
       type: "url",
